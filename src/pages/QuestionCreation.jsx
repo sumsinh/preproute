@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
 
@@ -17,6 +17,15 @@ function QuestionCreation() {
     topic: "",
     subTopic: "",
   });
+
+  useEffect(() => {
+  const savedQuestions =
+    JSON.parse(localStorage.getItem("questions")) || [];
+
+  if (savedQuestions.length > 0) {
+    setQuestion(savedQuestions[0]);
+  }
+}, []);
 
   const handleChange = e => {
     setQuestion({
@@ -38,6 +47,9 @@ function QuestionCreation() {
 
     navigate("/publish/1");
   };
+  const testData = JSON.parse(
+  localStorage.getItem("testData")
+);
 
   return (
     <MainLayout>
@@ -61,7 +73,7 @@ function QuestionCreation() {
             Test Name
           </p>
           <p className="font-semibold">
-            Mathematics Chapter 1
+            {testData?.testName || "Test Name"}
           </p>
         </div>
 
